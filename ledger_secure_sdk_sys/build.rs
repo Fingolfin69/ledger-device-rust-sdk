@@ -585,7 +585,7 @@ impl SDKBuilder<'_> {
                 "include/os_ux.h",
                 "lib_standard_app/swap_lib_calls.h",
                 "include/os_pki.h",   /* pki */
-                "include/os_hdkey.h", /* zip32 */
+                //"include/os_hdkey.h", /* zip32 */
             ],
         );
 

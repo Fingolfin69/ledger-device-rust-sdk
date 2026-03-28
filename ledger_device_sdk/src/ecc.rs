@@ -2,6 +2,7 @@ use ledger_secure_sdk_sys::*;
 use zeroize::Zeroize;
 
 use crate::hash::{HashInit, sha2::Sha2_512};
+use crate::hdkey;
 
 pub mod math;
 mod stark;
@@ -733,12 +734,12 @@ pub trait SeedDerive {
 #[repr(u8)]
 #[derive(Copy, Clone)]
 pub enum HDKeyDeriveMode {
-    Bip32 = HDKEY_DERIVE_MODE_NORMAL,
-    Slip10Ed25519 = HDKEY_DERIVE_MODE_ED25519_SLIP10,
-    Slip21 = HDKEY_DERIVE_MODE_SLIP21,
-    Zip32Sapling = HDKEY_DERIVE_MODE_ZIP32_SAPLING,
-    Zip32Orchard = HDKEY_DERIVE_MODE_ZIP32_ORCHARD,
-    Zip32Registered = HDKEY_DERIVE_MODE_ZIP32_REGISTERED,
+    Bip32 = hdkey::HDKEY_DERIVE_MODE_NORMAL,
+    Slip10Ed25519 = hdkey::HDKEY_DERIVE_MODE_ED25519_SLIP10,
+    Slip21 = hdkey::HDKEY_DERIVE_MODE_SLIP21,
+    Zip32Sapling = hdkey::HDKEY_DERIVE_MODE_ZIP32_SAPLING,
+    Zip32Orchard = hdkey::HDKEY_DERIVE_MODE_ZIP32_ORCHARD,
+    Zip32Registered = hdkey::HDKEY_DERIVE_MODE_ZIP32_REGISTERED,
 }
 
 impl SeedDerive for Secp256k1 {
@@ -846,7 +847,7 @@ impl JubJub {
     ) -> (Secret<32>, Secret<32>, Secret<32>, Secret<32>) {
         let mut tmp = Secret::<128>::new();
         unsafe {
-            let err = sys_hdkey_derive(
+            let err = hdkey::sys_hdkey_derive(
                 HDKeyDeriveMode::Zip32Sapling as u8,
                 CurvesId::JubJub as cx_curve_t,
                 path.as_ptr(),
@@ -902,7 +903,7 @@ impl Pallas {
     ) -> Secret<32> {
         let mut tmp = Secret::<32>::new();
         unsafe {
-            let err = sys_hdkey_derive(
+            let err = hdkey::sys_hdkey_derive(
                 HDKeyDeriveMode::Zip32Orchard as u8,
                 ledger_secure_sdk_sys::CX_CURVE_NONE,
                 path.as_ptr(),

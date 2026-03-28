@@ -14,6 +14,7 @@ mod app_info;
 pub mod bn;
 pub mod ecc;
 pub mod hash;
+pub mod hdkey;
 pub mod hmac;
 pub(crate) mod io_callbacks;
 pub(crate) mod io_legacy;
